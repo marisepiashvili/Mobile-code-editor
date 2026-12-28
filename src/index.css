@@ -5,19 +5,23 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-vscode-bg: #1E1E1E;
-  --color-vscode-panel: #252526;
-  --color-vscode-elevated: #2D2D30;
-  --color-vscode-hover: #37373D;
-  --color-vscode-border: #3E3E42;
-  --color-vscode-accent: #007ACC;
-  --color-vscode-accent-hover: #1A8AD4;
-  --color-vscode-text: #D4D4D4;
-  --color-vscode-muted: #858585;
-  --color-vscode-modified: #E2C08D;
-  --color-vscode-added: #73C991;
-  --color-vscode-deleted: #F48771;
-  --color-vscode-error: #F44747;
+  --color-ide-canvas: #0F1115;
+  --color-ide-panel: #14171D;
+  --color-ide-elevated: #1C2029;
+  --color-ide-hover: #232834;
+  --color-ide-accent: #5B9CF6;
+  --color-ide-accent-hover: #74AEFF;
+  --color-ide-text: #E6E8EE;
+  --color-ide-muted: #8B92A5;
+  --color-ide-modified: #E6C07B;
+  --color-ide-added: #6FD094;
+  --color-ide-deleted: #F07C7C;
+}
+
+:root {
+  color-scheme: dark;
+  --ide-border: rgba(255, 255, 255, 0.07);
+  --ide-border-strong: rgba(255, 255, 255, 0.12);
 }
 
 @layer base {
@@ -28,17 +32,17 @@
     height: 100dvh;
     margin: 0;
     padding: 0;
-    background-color: #1E1E1E;
-    color: #D4D4D4;
+    background-color: #0F1115;
+    color: #E6E8EE;
     font-family: var(--font-sans);
+    letter-spacing: 0.005em;
     overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Custom sleek VS Code scrollbars */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #424242 transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
   }
   *::-webkit-scrollbar {
     width: 6px;
@@ -48,11 +52,11 @@
     background: transparent;
   }
   *::-webkit-scrollbar-thumb {
-    background-color: #424242;
-    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
   }
   *::-webkit-scrollbar-thumb:hover {
-    background-color: #555555;
+    background-color: rgba(255, 255, 255, 0.22);
   }
 }
 
@@ -71,12 +75,12 @@
   padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* CodeMirror 6 layout & mobile touch optimization */
+/* CodeMirror 6 — Zed / Linear seamless graphite canvas */
 .cm-editor {
   height: 100% !important;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
   font-variant-ligatures: contextual;
-  background-color: #1E1E1E !important;
+  background-color: #0F1115 !important;
 }
 
 .cm-editor.cm-focused {
@@ -91,90 +95,93 @@
 
 .cm-content {
   padding-bottom: 120px !important;
-  caret-color: #AEAFAD;
+  caret-color: #5B9CF6;
 }
 
-/* Search panel matching VS Code Dark+ */
+/* Search panel matching Zed/Linear graphite */
 .cm-panel.cm-search {
-  background-color: #252526 !important;
-  border-bottom: 1px solid #3E3E42 !important;
-  color: #D4D4D4 !important;
-  padding: 8px 10px !important;
+  background-color: #14171D !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  color: #E6E8EE !important;
+  padding: 10px 12px !important;
   font-family: var(--font-sans) !important;
   font-size: 13px !important;
 }
 .cm-panel.cm-search input[type="text"],
 .cm-panel.cm-search .cm-textfield {
-  background-color: #3C3C3C !important;
-  border: 1px solid #3E3E42 !important;
-  color: #D4D4D4 !important;
-  border-radius: 4px !important;
-  padding: 4px 8px !important;
+  background-color: #1C2029 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #E6E8EE !important;
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
   font-size: 13px !important;
   outline: none !important;
 }
 .cm-panel.cm-search input[type="text"]:focus,
 .cm-panel.cm-search .cm-textfield:focus {
-  border-color: #007ACC !important;
+  border-color: #5B9CF6 !important;
 }
 .cm-panel.cm-search button,
 .cm-panel.cm-search .cm-button {
   background-image: none !important;
-  background-color: #37373D !important;
-  border: 1px solid #3E3E42 !important;
-  color: #D4D4D4 !important;
-  border-radius: 4px !important;
-  padding: 4px 8px !important;
+  background-color: #1C2029 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #E6E8EE !important;
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
   font-size: 12px !important;
   cursor: pointer;
 }
 .cm-panel.cm-search button:hover,
 .cm-panel.cm-search .cm-button:hover {
-  background-color: #45454A !important;
+  background-color: #232834 !important;
 }
 .cm-panel.cm-search button[name="close"] {
   background: transparent !important;
   border: none !important;
-  color: #858585 !important;
+  color: #8B92A5 !important;
   font-size: 18px !important;
-  top: 4px !important;
-  right: 6px !important;
+  top: 6px !important;
+  right: 8px !important;
 }
 .cm-panel.cm-search label {
-  color: #CCCCCC !important;
+  color: #B4BAC9 !important;
   font-size: 12px !important;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
-/* Autocomplete tooltip matching VS Code Dark+ */
+/* Autocomplete tooltip matching Zed/Linear */
 .cm-tooltip-autocomplete {
-  background-color: #252526 !important;
-  border: 1px solid #454545 !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-  border-radius: 4px !important;
-  color: #D4D4D4 !important;
+  background-color: #14171D !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+  border-radius: 8px !important;
+  color: #E6E8EE !important;
   font-family: "JetBrains Mono", monospace !important;
   font-size: 13px !important;
-  max-height: 220px !important;
+  max-height: 228px !important;
+  overflow: hidden !important;
+  padding: 4px !important;
 }
 .cm-tooltip-autocomplete ul li {
-  padding: 6px 10px !important;
+  padding: 7px 10px !important;
   min-height: 36px;
+  border-radius: 6px !important;
   display: flex;
   align-items: center;
 }
 .cm-tooltip-autocomplete ul li[aria-selected] {
-  background-color: #094771 !important;
+  background-color: rgba(91, 156, 246, 0.2) !important;
   color: #FFFFFF !important;
 }
 .cm-completionDetail {
-  color: #858585 !important;
+  color: #8B92A5 !important;
   font-style: normal !important;
-  margin-left: 8px !important;
+  margin-left: 10px !important;
   font-size: 11px !important;
 }
 .cm-tooltip-autocomplete ul li[aria-selected] .cm-completionDetail {
-  color: #B8D4EA !important;
+  color: #A9CBFF !important;
 }

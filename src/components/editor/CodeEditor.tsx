@@ -484,7 +484,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
     return (
       <div
         ref={containerRef}
-        className="w-full h-full overflow-hidden bg-[#1E1E1E]"
+        className="w-full h-full overflow-hidden bg-[#0F1115]"
         aria-label={`Code editor for ${path}`}
       />
     );

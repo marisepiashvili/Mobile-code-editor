@@ -25,8 +25,8 @@ export default defineConfig(() => {
           short_name: 'PocketCode',
           description:
             'Mobile-first VS Code & GitHub IDE with CodeMirror 6, Emmet, Live Preview, and offline IndexedDB storage.',
-          theme_color: '#1E1E1E',
-          background_color: '#1E1E1E',
+          theme_color: '#0F1115',
+          background_color: '#0F1115',
           display: 'standalone',
           orientation: 'any',
           start_url: '/',

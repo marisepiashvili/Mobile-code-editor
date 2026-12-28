@@ -47,7 +47,7 @@ export function InputModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
@@ -55,22 +55,22 @@ export function InputModal({
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm rounded-lg bg-[#252526] border border-[#3E3E42] p-5 shadow-2xl"
+        className="w-full max-w-sm rounded-2xl bg-[#14171D] border border-white/[0.09] p-6 shadow-2xl"
       >
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h3 className="text-base font-semibold text-[#D4D4D4]">{title}</h3>
+          <h3 className="text-base font-semibold text-[#E6E8EE]">{title}</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#37373D] text-[#858585] hover:text-[#D4D4D4] cursor-pointer"
+            className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#232834] text-[#8B92A5] hover:text-[#E6E8EE] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {description && (
-          <p className="text-sm text-[#858585] mb-4 leading-relaxed">{description}</p>
+          <p className="text-sm text-[#8B92A5] mb-4 leading-relaxed">{description}</p>
         )}
 
         {mode === 'input' && (
@@ -80,7 +80,7 @@ export function InputModal({
             value={val}
             onChange={(e) => setVal(e.target.value)}
             placeholder={placeholder}
-            className="w-full min-h-[44px] px-3 rounded bg-[#3C3C3C] border border-[#3E3E42] focus:border-[#007ACC] text-sm text-[#D4D4D4] placeholder-[#858585] outline-none font-mono mb-4"
+            className="w-full min-h-[44px] px-3 rounded bg-[#1C2029] border border-white/[0.07] focus:border-[#5B9CF6] text-sm text-[#E6E8EE] placeholder-[#666E82] outline-none font-mono mb-4"
           />
         )}
 
@@ -88,7 +88,7 @@ export function InputModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-4 rounded bg-[#2D2D30] hover:bg-[#37373D] border border-[#3E3E42] text-sm font-medium text-[#D4D4D4] cursor-pointer"
+            className="min-h-[44px] px-4 rounded bg-[#1C2029] hover:bg-[#232834] border border-white/[0.07] text-sm font-medium text-[#E6E8EE] cursor-pointer"
           >
             Cancel
           </button>
@@ -98,7 +98,7 @@ export function InputModal({
             className={`min-h-[44px] px-4 rounded text-sm font-medium text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
               confirmVariant === 'danger'
                 ? 'bg-[#C72E2E] hover:bg-[#D93838]'
-                : 'bg-[#007ACC] hover:bg-[#1A8AD4]'
+                : 'bg-[#5B9CF6] hover:bg-[#74AEFF]'
             }`}
           >
             {confirmLabel}

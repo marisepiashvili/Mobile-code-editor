@@ -21,8 +21,8 @@ const SYMBOLS = [
 ];
 
 /**
- * Mobile keyboard Accessory Toolbar:
- * Uses onMouseDown / onPointerDown preventDefault so tapping keys never dismisses the iOS/Android virtual keyboard.
+ * Zed / Linear inspired mobile keyboard Accessory Toolbar:
+ * Uses onMouseDown preventDefault so tapping keys never dismisses the virtual keyboard.
  */
 export function AccessoryToolbar({ editorRef }: AccessoryToolbarProps) {
   const keepFocus = (e: React.PointerEvent | React.MouseEvent) => {
@@ -31,109 +31,68 @@ export function AccessoryToolbar({ editorRef }: AccessoryToolbarProps) {
 
   return (
     <div
-      className="flex items-center gap-1 px-1.5 h-[46px] bg-[#252526] border-t border-b border-[#3E3E42] overflow-x-auto no-scrollbar select-none shrink-0"
+      className="flex items-center gap-1.5 px-2 h-[50px] bg-[#14171D]/95 backdrop-blur-md border-t border-white/[0.07] overflow-x-auto no-scrollbar select-none shrink-0"
       role="toolbar"
       aria-label="Coding accessory toolbar"
     >
-      {/* Primary Expand / Tab button */}
+      {/* Primary Expand / Tab keycap */}
       <button
         type="button"
         onMouseDown={keepFocus}
         onClick={() => editorRef.current?.expandOrTab()}
         title="Expand Emmet / Snippet or Tab"
-        className="flex items-center justify-center gap-1 min-w-[46px] h-[36px] px-2.5 rounded bg-[#007ACC] hover:bg-[#1A8AD4] active:scale-95 text-white font-semibold text-xs shrink-0 transition-transform cursor-pointer"
+        className="flex items-center justify-center gap-1 min-w-[50px] h-[36px] px-3 rounded-lg bg-[#5B9CF6] hover:bg-[#74AEFF] active:scale-[0.97] text-[#0B0E14] font-semibold text-xs shrink-0 transition-all cursor-pointer"
       >
         <Zap className="w-3.5 h-3.5 fill-current" />
         <span>Tab</span>
       </button>
 
-      <div className="w-px h-5 bg-[#3E3E42] shrink-0 mx-0.5" />
+      <div className="w-px h-5 bg-white/[0.08] shrink-0 mx-0.5" />
 
       {/* Cursor navigation arrows */}
-      <div className="flex items-center gap-0.5 shrink-0">
-        <button
-          type="button"
-          onMouseDown={keepFocus}
-          onClick={() => editorRef.current?.moveCursor('left')}
-          aria-label="Move cursor left"
-          className="flex items-center justify-center w-[36px] h-[36px] rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] shrink-0 cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onMouseDown={keepFocus}
-          onClick={() => editorRef.current?.moveCursor('right')}
-          aria-label="Move cursor right"
-          className="flex items-center justify-center w-[36px] h-[36px] rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] shrink-0 cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onMouseDown={keepFocus}
-          onClick={() => editorRef.current?.moveCursor('up')}
-          aria-label="Move cursor up"
-          className="flex items-center justify-center w-[36px] h-[36px] rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] shrink-0 cursor-pointer"
-        >
-          <ChevronUp className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onMouseDown={keepFocus}
-          onClick={() => editorRef.current?.moveCursor('down')}
-          aria-label="Move cursor down"
-          className="flex items-center justify-center w-[36px] h-[36px] rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] shrink-0 cursor-pointer"
-        >
-          <ChevronDown className="w-4 h-4" />
-        </button>
+      <div className="flex items-center gap-1 shrink-0">
+        {[
+          { dir: 'left' as const, icon: ChevronLeft, label: 'Move cursor left' },
+          { dir: 'right' as const, icon: ChevronRight, label: 'Move cursor right' },
+          { dir: 'up' as const, icon: ChevronUp, label: 'Move cursor up' },
+          { dir: 'down' as const, icon: ChevronDown, label: 'Move cursor down' },
+        ].map(({ dir, icon: Icon, label }) => (
+          <button
+            key={dir}
+            type="button"
+            onMouseDown={keepFocus}
+            onClick={() => editorRef.current?.moveCursor(dir)}
+            aria-label={label}
+            className="flex items-center justify-center w-[36px] h-[36px] rounded-lg bg-[#1C2029] hover:bg-[#232834] active:bg-[#5B9CF6]/25 text-[#DCE0E8] shrink-0 transition-colors cursor-pointer"
+          >
+            <Icon className="w-4 h-4" />
+          </button>
+        ))}
       </div>
 
-      <div className="w-px h-5 bg-[#3E3E42] shrink-0 mx-0.5" />
+      <div className="w-px h-5 bg-white/[0.08] shrink-0 mx-0.5" />
 
       {/* Quick actions */}
-      <button
-        type="button"
-        onMouseDown={keepFocus}
-        onClick={() => editorRef.current?.undo()}
-        title="Undo"
-        aria-label="Undo"
-        className="flex items-center justify-center w-[36px] h-[36px] rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] shrink-0 cursor-pointer"
-      >
-        <Undo2 className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
-        onMouseDown={keepFocus}
-        onClick={() => editorRef.current?.redo()}
-        title="Redo"
-        aria-label="Redo"
-        className="flex items-center justify-center w-[36px] h-[36px] rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] shrink-0 cursor-pointer"
-      >
-        <Redo2 className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
-        onMouseDown={keepFocus}
-        onClick={() => editorRef.current?.pasteFromClipboard()}
-        title="Paste"
-        aria-label="Paste"
-        className="flex items-center justify-center w-[36px] h-[36px] rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] shrink-0 cursor-pointer"
-      >
-        <ClipboardPaste className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
-        onMouseDown={keepFocus}
-        onClick={() => editorRef.current?.formatDocument()}
-        title="Format code"
-        aria-label="Format code"
-        className="flex items-center justify-center w-[36px] h-[36px] rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] shrink-0 cursor-pointer"
-      >
-        <Wand2 className="w-4 h-4" />
-      </button>
+      {[
+        { onClick: () => editorRef.current?.undo(), icon: Undo2, label: 'Undo' },
+        { onClick: () => editorRef.current?.redo(), icon: Redo2, label: 'Redo' },
+        { onClick: () => editorRef.current?.pasteFromClipboard(), icon: ClipboardPaste, label: 'Paste' },
+        { onClick: () => editorRef.current?.formatDocument(), icon: Wand2, label: 'Format code' },
+      ].map(({ onClick, icon: Icon, label }) => (
+        <button
+          key={label}
+          type="button"
+          onMouseDown={keepFocus}
+          onClick={onClick}
+          title={label}
+          aria-label={label}
+          className="flex items-center justify-center w-[36px] h-[36px] rounded-lg bg-[#1C2029] hover:bg-[#232834] active:bg-[#5B9CF6]/25 text-[#B4BAC9] hover:text-[#E6E8EE] shrink-0 transition-colors cursor-pointer"
+        >
+          <Icon className="w-4 h-4" />
+        </button>
+      ))}
 
-      <div className="w-px h-5 bg-[#3E3E42] shrink-0 mx-0.5" />
+      <div className="w-px h-5 bg-white/[0.08] shrink-0 mx-0.5" />
 
       {/* Frequent coding symbols */}
       {SYMBOLS.map((sym) => (
@@ -142,7 +101,7 @@ export function AccessoryToolbar({ editorRef }: AccessoryToolbarProps) {
           type="button"
           onMouseDown={keepFocus}
           onClick={() => editorRef.current?.insertText(sym)}
-          className="flex items-center justify-center min-w-[36px] h-[36px] px-2 rounded bg-[#2D2D30] hover:bg-[#37373D] active:bg-[#094771] text-[#D4D4D4] font-mono text-[15px] font-medium shrink-0 cursor-pointer"
+          className="flex items-center justify-center min-w-[36px] h-[36px] px-2 rounded-lg bg-[#1C2029] hover:bg-[#232834] active:bg-[#5B9CF6]/25 active:scale-[0.97] text-[#E6E8EE] font-mono text-[14px] font-medium shrink-0 transition-all cursor-pointer"
         >
           {sym}
         </button>

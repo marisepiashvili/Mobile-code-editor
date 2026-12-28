@@ -51,5 +51,5 @@ export function FileIcon({ name, isFolder, isOpen, className = 'w-4 h-4 shrink-0
   if (lower.endsWith('.md') || lower.endsWith('.markdown')) {
     return <FileText className={`${className} text-[#519ABA]`} />;
   }
-  return <FileText className={`${className} text-[#858585]`} />;
+  return <FileText className={`${className} text-[#8B92A5]`} />;
 }

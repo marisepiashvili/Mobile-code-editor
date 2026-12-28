@@ -118,9 +118,9 @@ export function PreviewPanel({
   const desktopScale = Math.min(1, wrapperWidth / 1280);
 
   return (
-    <div className="flex flex-col h-full bg-[#1E1E1E] overflow-hidden">
+    <div className="flex flex-col h-full bg-[#0F1115] overflow-hidden">
       {/* Top Toolbar */}
-      <div className="flex items-center justify-between gap-2 px-2 h-[48px] bg-[#252526] border-b border-[#3E3E42] shrink-0 overflow-x-auto no-scrollbar">
+      <div className="flex items-center justify-between gap-2 px-2 h-[48px] bg-[#14171D] border-b border-white/[0.07] shrink-0 overflow-x-auto no-scrollbar">
         <div className="flex items-center gap-1.5 min-w-0 shrink-0">
           <select
             value={activeEntry}
@@ -129,7 +129,7 @@ export function PreviewPanel({
               setDebouncedHtml('');
             }}
             aria-label="Select HTML entry file"
-            className="min-h-[34px] max-w-[140px] px-2 rounded bg-[#3C3C3C] border border-[#3E3E42] text-xs font-mono text-[#D4D4D4] outline-none truncate"
+            className="min-h-[34px] max-w-[140px] px-2 rounded bg-[#1C2029] border border-white/[0.07] text-xs font-mono text-[#E6E8EE] outline-none truncate"
           >
             {htmlFiles.length > 0 ? (
               htmlFiles.map((path) => (
@@ -142,7 +142,7 @@ export function PreviewPanel({
             )}
           </select>
 
-          <div className="flex items-center bg-[#1E1E1E] rounded border border-[#3E3E42] p-0.5 shrink-0">
+          <div className="flex items-center bg-[#0F1115] rounded border border-white/[0.07] p-0.5 shrink-0">
             <button
               type="button"
               onClick={() => setViewport('mobile')}
@@ -150,8 +150,8 @@ export function PreviewPanel({
               aria-label="Mobile viewport"
               className={`flex items-center justify-center w-8 h-7 rounded-sm cursor-pointer ${
                 viewport === 'mobile'
-                  ? 'bg-[#007ACC] text-white'
-                  : 'text-[#858585] hover:text-[#D4D4D4]'
+                  ? 'bg-[#5B9CF6] text-[#0B0E14] font-semibold'
+                  : 'text-[#8B92A5] hover:text-[#E6E8EE]'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
@@ -163,8 +163,8 @@ export function PreviewPanel({
               aria-label="Desktop viewport"
               className={`flex items-center justify-center w-8 h-7 rounded-sm cursor-pointer ${
                 viewport === 'desktop'
-                  ? 'bg-[#007ACC] text-white'
-                  : 'text-[#858585] hover:text-[#D4D4D4]'
+                  ? 'bg-[#5B9CF6] text-[#0B0E14] font-semibold'
+                  : 'text-[#8B92A5] hover:text-[#E6E8EE]'
               }`}
             >
               <Monitor className="w-3.5 h-3.5" />
@@ -179,8 +179,8 @@ export function PreviewPanel({
             title={autoReload ? 'Auto-reload ON' : 'Auto-reload OFF'}
             className={`flex items-center gap-1 min-h-[34px] px-2 rounded text-xs font-medium whitespace-nowrap cursor-pointer border ${
               autoReload
-                ? 'bg-[#094771] border-[#007ACC] text-white'
-                : 'bg-[#2D2D30] border-[#3E3E42] text-[#858585]'
+                ? 'bg-[#5B9CF6]/20 border-[#5B9CF6] text-white'
+                : 'bg-[#1C2029] border-white/[0.07] text-[#8B92A5]'
             }`}
           >
             <Zap className="w-3.5 h-3.5" />
@@ -191,7 +191,7 @@ export function PreviewPanel({
             onClick={handleManualRefresh}
             title="Reload preview"
             aria-label="Reload preview"
-            className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#37373D] text-[#D4D4D4] cursor-pointer"
+            className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#232834] text-[#E6E8EE] cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -200,7 +200,7 @@ export function PreviewPanel({
             onClick={handleOpenInNewTab}
             title="Open in new tab"
             aria-label="Open preview in new tab"
-            className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#37373D] text-[#D4D4D4] cursor-pointer"
+            className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#232834] text-[#E6E8EE] cursor-pointer"
           >
             <ExternalLink className="w-4 h-4" />
           </button>
@@ -243,25 +243,25 @@ export function PreviewPanel({
       </div>
 
       {/* Collapsible Mini Console */}
-      <div className="border-t border-[#3E3E42] bg-[#252526] shrink-0">
+      <div className="border-t border-white/[0.07] bg-[#14171D] shrink-0">
         <div className="flex items-center justify-between h-[38px] px-3">
           <button
             type="button"
             onClick={() => setConsoleOpen((o) => !o)}
-            className="flex items-center gap-2 text-xs font-medium text-[#D4D4D4] flex-1 h-full cursor-pointer"
+            className="flex items-center gap-2 text-xs font-medium text-[#E6E8EE] flex-1 h-full cursor-pointer"
           >
-            <Terminal className="w-3.5 h-3.5 text-[#858585]" />
+            <Terminal className="w-3.5 h-3.5 text-[#8B92A5]" />
             <span>Console</span>
-            <span className="text-[#858585] tabular-nums">{logs.length}</span>
+            <span className="text-[#8B92A5] tabular-nums">{logs.length}</span>
             {errorCount > 0 && (
-              <span className="text-[#F44747] font-semibold tabular-nums">
+              <span className="text-[#F07C7C] font-semibold tabular-nums">
                 · {errorCount} {errorCount === 1 ? 'error' : 'errors'}
               </span>
             )}
             {consoleOpen ? (
-              <ChevronDown className="w-4 h-4 text-[#858585] ml-auto" />
+              <ChevronDown className="w-4 h-4 text-[#8B92A5] ml-auto" />
             ) : (
-              <ChevronUp className="w-4 h-4 text-[#858585] ml-auto" />
+              <ChevronUp className="w-4 h-4 text-[#8B92A5] ml-auto" />
             )}
           </button>
           {consoleOpen && logs.length > 0 && (
@@ -270,7 +270,7 @@ export function PreviewPanel({
               onClick={() => setLogs([])}
               title="Clear console"
               aria-label="Clear console"
-              className="flex items-center justify-center w-8 h-8 ml-2 rounded hover:bg-[#37373D] text-[#858585] hover:text-[#D4D4D4] cursor-pointer"
+              className="flex items-center justify-center w-8 h-8 ml-2 rounded hover:bg-[#232834] text-[#8B92A5] hover:text-[#E6E8EE] cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
@@ -278,9 +278,9 @@ export function PreviewPanel({
         </div>
 
         {consoleOpen && (
-          <div className="max-h-[190px] overflow-y-auto bg-[#1E1E1E] border-t border-[#3E3E42] divide-y divide-[#2D2D30] font-mono text-xs">
+          <div className="max-h-[190px] overflow-y-auto bg-[#0F1115] border-t border-white/[0.07] divide-y divide-white/[0.05] font-mono text-xs">
             {logs.length === 0 ? (
-              <div className="px-3 py-4 text-[#858585] text-center">
+              <div className="px-3 py-4 text-[#8B92A5] text-center">
                 No console output yet.
               </div>
             ) : (
@@ -289,12 +289,12 @@ export function PreviewPanel({
                   key={entry.id}
                   className={`px-3 py-2 flex items-start gap-2 whitespace-pre-wrap break-words ${
                     entry.level === 'error'
-                      ? 'bg-[#3C1E1E]/60 text-[#F48771]'
+                      ? 'bg-[#F07C7C]/12 text-[#F07C7C]'
                       : entry.level === 'warn'
-                      ? 'bg-[#3A2F1B]/60 text-[#E2C08D]'
+                      ? 'bg-[#E6C07B]/12 text-[#E6C07B]'
                       : entry.level === 'info'
-                      ? 'text-[#75BEFF]'
-                      : 'text-[#D4D4D4]'
+                      ? 'text-[#93C1FF]'
+                      : 'text-[#E6E8EE]'
                   }`}
                 >
                   <span className="text-[10px] opacity-65 shrink-0 pt-0.5 tabular-nums w-12">

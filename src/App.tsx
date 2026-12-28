@@ -66,6 +66,7 @@ import { PWAInstallButton } from './components/PWAInstallButton';
 import { RepoModal } from './components/modals/RepoModal';
 import { SettingsModal } from './components/modals/SettingsModal';
 import { InputModal } from './components/modals/InputModal';
+import { WelcomeScreen } from './components/home/WelcomeScreen';
 
 interface DialogState {
   open: boolean;
@@ -98,6 +99,7 @@ export default function App() {
   const [openTabIds, setOpenTabIds] = useState<string[]>([]);
   const [activeFileId, setActiveFileId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>('editor');
+  const [showWelcome, setShowWelcome] = useState(true);
   const [desktopSidebar, setDesktopSidebar] = useState<'explorer' | 'git'>('explorer');
   const [desktopPreviewOpen, setDesktopPreviewOpen] = useState(true);
   const [showAccessoryDesktop, setShowAccessoryDesktop] = useState(false);
@@ -572,6 +574,12 @@ export default function App() {
           return Array.from(map.values()).sort((a, b) => a.path.localeCompare(b.path));
         });
         showToast(`Imported ${imported.length} file${imported.length === 1 ? '' : 's'}`, 'success');
+        if (imported[0]) {
+          setOpenTabIds((prev) => (prev.includes(imported[0].id) ? prev : [...prev, imported[0].id]));
+          setActiveFileId(imported[0].id);
+        }
+        setShowWelcome(false);
+        setActiveTab('editor');
       } catch (err) {
         showToast(err instanceof Error ? err.message : 'Import failed', 'error');
       }
@@ -652,6 +660,8 @@ export default function App() {
         setRepos(allRepos);
         await handleUpdateSettings({ activeRepoId: repo.id });
         await loadRepoWorkspace(repo);
+        setShowWelcome(false);
+        setActiveTab('editor');
         showToast(
           truncated
             ? `Loaded ${loadedFiles.length} files (repo tree truncated)`
@@ -904,6 +914,8 @@ export default function App() {
         setRepos(await getAllRepos());
         await handleUpdateSettings({ activeRepoId: repo.id });
         await loadRepoWorkspace(repo);
+        setShowWelcome(false);
+        setActiveTab('editor');
         showToast(`Created project ${repo.name}`, 'success');
       },
     });
@@ -913,6 +925,8 @@ export default function App() {
     async (repo: RepoRecord) => {
       await handleUpdateSettings({ activeRepoId: repo.id });
       await loadRepoWorkspace(repo);
+      setShowWelcome(false);
+      setActiveTab('editor');
     },
     [handleUpdateSettings, loadRepoWorkspace]
   );
@@ -954,9 +968,9 @@ export default function App() {
 
   // Editor Pane (reused on both mobile & desktop)
   const renderEditorPane = (isDesktop: boolean) => (
-    <div className="flex flex-col h-full min-w-0 bg-[#1E1E1E] overflow-hidden">
+    <div className="flex flex-col h-full min-w-0 bg-[#0F1115] overflow-hidden">
       {/* Open Tabs & Editor Actions */}
-      <div className="flex items-center justify-between h-[42px] bg-[#252526] border-b border-[#3E3E42] shrink-0">
+      <div className="flex items-center justify-between h-[42px] bg-[#14171D] border-b border-white/[0.07] shrink-0">
         <div className="flex items-center h-full overflow-x-auto no-scrollbar flex-1 min-w-0">
           {openTabs.map((tabFile) => {
             const name = tabFile.path.split('/').pop() || tabFile.path;
@@ -965,10 +979,10 @@ export default function App() {
             return (
               <div
                 key={tabFile.id}
-                className={`flex items-center h-full border-r border-[#3E3E42] shrink-0 max-w-[170px] ${
+                className={`flex items-center h-full border-r border-white/[0.07] shrink-0 max-w-[170px] ${
                   isActive
-                    ? 'bg-[#1E1E1E] text-white border-t-2 border-t-[#007ACC]'
-                    : 'bg-[#2D2D30] text-[#969696] hover:bg-[#252526]'
+                    ? 'bg-[#0F1115] text-white border-t-2 border-t-[#5B9CF6]'
+                    : 'bg-[#1C2029] text-[#8B92A5] hover:bg-[#14171D]'
                 }`}
               >
                 <button
@@ -980,16 +994,16 @@ export default function App() {
                   <span
                     className={`truncate ${
                       tabFile.status === 'modified'
-                        ? 'text-[#E2C08D]'
+                        ? 'text-[#E6C07B]'
                         : tabFile.status === 'added'
-                        ? 'text-[#73C991]'
+                        ? 'text-[#6FD094]'
                         : ''
                     }`}
                   >
                     {name}
                   </span>
                   {isUnsaved && (
-                    <span className="text-[#D4D4D4] text-[10px] font-bold shrink-0" title="Unsaved">
+                    <span className="text-[#E6E8EE] text-[10px] font-bold shrink-0" title="Unsaved">
                       *
                     </span>
                   )}
@@ -998,7 +1012,7 @@ export default function App() {
                   type="button"
                   onClick={() => handleCloseTab(tabFile.id)}
                   aria-label={`Close ${name}`}
-                  className="flex items-center justify-center w-7 h-full hover:bg-[#37373D] text-[#858585] hover:text-[#D4D4D4] shrink-0 cursor-pointer"
+                  className="flex items-center justify-center w-7 h-full hover:bg-[#232834] text-[#8B92A5] hover:text-[#E6E8EE] shrink-0 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -1008,13 +1022,13 @@ export default function App() {
         </div>
 
         {/* Editor quick controls */}
-        <div className="flex items-center gap-0.5 px-1 border-l border-[#3E3E42] bg-[#252526] shrink-0">
+        <div className="flex items-center gap-0.5 px-1 border-l border-white/[0.07] bg-[#14171D] shrink-0">
           <button
             type="button"
             onClick={() => editorRef.current?.undo()}
             title="Undo"
             aria-label="Undo"
-            className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#37373D] text-[#CCCCCC] cursor-pointer"
+            className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#232834] text-[#B4BAC9] cursor-pointer"
           >
             <Undo2 className="w-3.5 h-3.5" />
           </button>
@@ -1023,7 +1037,7 @@ export default function App() {
             onClick={() => editorRef.current?.redo()}
             title="Redo"
             aria-label="Redo"
-            className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#37373D] text-[#CCCCCC] cursor-pointer"
+            className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#232834] text-[#B4BAC9] cursor-pointer"
           >
             <Redo2 className="w-3.5 h-3.5" />
           </button>
@@ -1034,8 +1048,8 @@ export default function App() {
             aria-label="Toggle word wrap"
             className={`flex items-center justify-center w-8 h-8 rounded cursor-pointer ${
               settings.wordWrap
-                ? 'bg-[#094771] text-white'
-                : 'hover:bg-[#37373D] text-[#CCCCCC]'
+                ? 'bg-[#5B9CF6]/20 text-white'
+                : 'hover:bg-[#232834] text-[#B4BAC9]'
             }`}
           >
             <WrapText className="w-3.5 h-3.5" />
@@ -1045,7 +1059,7 @@ export default function App() {
             onClick={() => editorRef.current?.openSearch()}
             title="Find & Replace"
             aria-label="Find and Replace"
-            className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#37373D] text-[#CCCCCC] cursor-pointer"
+            className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#232834] text-[#B4BAC9] cursor-pointer"
           >
             <Search className="w-3.5 h-3.5" />
           </button>
@@ -1054,7 +1068,7 @@ export default function App() {
             onClick={handleSaveActiveFile}
             title="Save file"
             aria-label="Save file"
-            className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#37373D] text-[#CCCCCC] cursor-pointer"
+            className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#232834] text-[#B4BAC9] cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
           </button>
@@ -1067,8 +1081,8 @@ export default function App() {
                 aria-label="Toggle symbol toolbar"
                 className={`flex items-center justify-center w-8 h-8 rounded cursor-pointer ${
                   showAccessoryDesktop
-                    ? 'bg-[#094771] text-white'
-                    : 'hover:bg-[#37373D] text-[#CCCCCC]'
+                    ? 'bg-[#5B9CF6]/20 text-white'
+                    : 'hover:bg-[#232834] text-[#B4BAC9]'
                 }`}
               >
                 <Keyboard className="w-3.5 h-3.5" />
@@ -1080,8 +1094,8 @@ export default function App() {
                 aria-label="Toggle Live Preview"
                 className={`flex items-center justify-center w-8 h-8 rounded cursor-pointer ${
                   desktopPreviewOpen
-                    ? 'bg-[#094771] text-white'
-                    : 'hover:bg-[#37373D] text-[#CCCCCC]'
+                    ? 'bg-[#5B9CF6]/20 text-white'
+                    : 'hover:bg-[#232834] text-[#B4BAC9]'
                 }`}
               >
                 <Play className="w-3.5 h-3.5" />
@@ -1111,12 +1125,12 @@ export default function App() {
           />
         ) : (
           <div className="h-full flex flex-col items-center justify-center px-6 text-center space-y-3">
-            <Code2 className="w-10 h-10 text-[#3E3E42]" />
-            <div className="text-sm text-[#858585]">Open a file from Explorer or create a new one.</div>
+            <Code2 className="w-10 h-10 text-[#2A303E]" />
+            <div className="text-sm text-[#8B92A5]">Open a file from Explorer or create a new one.</div>
             <button
               type="button"
               onClick={() => handleCreateFile()}
-              className="min-h-[40px] px-4 rounded bg-[#007ACC] hover:bg-[#1A8AD4] text-xs font-semibold text-white cursor-pointer"
+              className="min-h-[40px] px-4 rounded-lg bg-[#5B9CF6] hover:bg-[#74AEFF] text-xs font-semibold text-[#0B0E14] cursor-pointer"
             >
               New File
             </button>
@@ -1131,9 +1145,9 @@ export default function App() {
 
       {/* Compact editor position footer (desktop) */}
       {isDesktop && activeFile && (
-        <div className="h-[22px] px-3 bg-[#007ACC] text-white text-[11px] font-mono flex items-center justify-between shrink-0 tabular-nums">
+        <div className="h-[24px] px-3 bg-[#14171D] border-t border-white/[0.06] text-[#8B92A5] text-[11px] font-mono flex items-center justify-between shrink-0 tabular-nums">
           <div className="flex items-center gap-3">
-            <span>{activeRepo?.branch || 'main'}</span>
+            <span className="text-[#B4BAC9]">{activeRepo?.branch || 'main'}</span>
             <span>{getLanguageLabel(activeFile.path)}</span>
           </div>
           <div className="flex items-center gap-3">
@@ -1149,7 +1163,7 @@ export default function App() {
 
   if (!booted) {
     return (
-      <div className="h-[100dvh] flex items-center justify-center bg-[#1E1E1E] text-[#858585] font-mono text-sm">
+      <div className="h-[100dvh] flex items-center justify-center bg-[#0F1115] text-[#8B92A5] font-mono text-sm">
         Loading PocketCode...
       </div>
     );
@@ -1157,38 +1171,45 @@ export default function App() {
 
   return (
     <div
-      className="flex flex-col w-full bg-[#1E1E1E] text-[#D4D4D4] overflow-hidden"
+      className="flex flex-col w-full bg-[#0F1115] text-[#E6E8EE] overflow-hidden"
       style={{ height: viewportHeight ? `${viewportHeight}px` : '100dvh' }}
     >
       {/* Top App Bar (compact, single-line) */}
-      <header className="flex items-center justify-between gap-3 px-3 h-[46px] bg-[#252526] border-b border-[#3E3E42] shrink-0 pt-safe">
-        <div className="flex items-center gap-2 min-w-0">
+      <header className="flex items-center justify-between gap-3 px-3.5 h-[48px] bg-[#14171D]/90 backdrop-blur-md border-b border-white/[0.07] shrink-0 pt-safe">
+        <button
+          type="button"
+          onClick={() => setShowWelcome(true)}
+          title="Return to Home"
+          className="flex items-center gap-2 min-w-0 min-h-[36px] px-1.5 -ml-1.5 rounded hover:bg-[#232834] cursor-pointer transition-colors"
+        >
           <img
             src="/icon.svg"
             alt=""
             className="w-5 h-5 shrink-0 rounded-sm"
             aria-hidden="true"
           />
-          <span className="text-sm font-semibold tracking-tight text-[#D4D4D4] whitespace-nowrap shrink-0">
+          <span className="text-sm font-semibold tracking-tight text-[#E6E8EE] whitespace-nowrap shrink-0">
             PocketCode
           </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setRepoModalOpen(true)}
-          className="hidden sm:flex items-center gap-1.5 min-h-[30px] px-2.5 rounded hover:bg-[#37373D] text-xs font-mono text-[#CCCCCC] truncate max-w-[260px] cursor-pointer"
-        >
-          <GitBranch className="w-3.5 h-3.5 text-[#007ACC] shrink-0" />
-          <span className="truncate">
-            {activeRepo ? (activeRepo.isLocal ? activeRepo.name : `${activeRepo.owner}/${activeRepo.name}`) : 'Projects'}
-          </span>
         </button>
+
+        {!showWelcome && (
+          <button
+            type="button"
+            onClick={() => setRepoModalOpen(true)}
+            className="hidden sm:flex items-center gap-1.5 min-h-[30px] px-2.5 rounded hover:bg-[#232834] text-xs font-mono text-[#B4BAC9] truncate max-w-[260px] cursor-pointer"
+          >
+            <GitBranch className="w-3.5 h-3.5 text-[#5B9CF6] shrink-0" />
+            <span className="truncate">
+              {activeRepo ? (activeRepo.isLocal ? activeRepo.name : `${activeRepo.owner}/${activeRepo.name}`) : 'Projects'}
+            </span>
+          </button>
+        )}
 
         <div className="flex items-center gap-1.5 shrink-0">
           {!isOnline && (
             <span
-              className="flex items-center gap-1 text-xs text-[#E2C08D] pr-1 whitespace-nowrap"
+              className="flex items-center gap-1 text-xs text-[#E6C07B] pr-1 whitespace-nowrap"
               title="Offline mode — edits saved locally"
             >
               <WifiOff className="w-3.5 h-3.5 shrink-0" />
@@ -1201,19 +1222,44 @@ export default function App() {
             onClick={() => setSettingsModalOpen(true)}
             aria-label="Settings"
             title="Settings"
-            className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#37373D] text-[#CCCCCC] cursor-pointer"
+            className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#232834] text-[#B4BAC9] cursor-pointer"
           >
             <Settings className="w-4 h-4" />
           </button>
         </div>
       </header>
 
-      {/* Main Workspace */}
+      {/* Main Workspace or Welcome Home Screen */}
+      {showWelcome ? (
+        <WelcomeScreen
+          repos={repos}
+          activeRepo={activeRepo}
+          githubUser={githubUser}
+          githubRepos={githubRepos}
+          isOnline={isOnline}
+          isBusy={isGitBusy}
+          onOpenRepo={handleSelectLocalRepo}
+          onContinueActive={() => {
+            setShowWelcome(false);
+            setActiveTab('editor');
+          }}
+          onCreateProject={handleCreateLocalProject}
+          onImportFiles={handleImportFiles}
+          onDeleteRepo={handleDeleteLocalRepo}
+          onConnectGitHub={() => {
+            setShowWelcome(false);
+            setActiveTab('git');
+            setDesktopSidebar('git');
+          }}
+          onBrowseGitHubRepos={() => setRepoModalOpen(true)}
+          onCloneGitHubRepo={(r) => handleCloneGitHubRepo(r)}
+        />
+      ) : (
       <div className="flex-1 min-h-0 flex overflow-hidden">
         {/* Desktop VS Code Multi-Pane Layout (>= 1024px) */}
         <div className="hidden lg:flex w-full h-full min-h-0">
           {/* Activity Bar */}
-          <aside className="w-[50px] bg-[#333333] border-r border-[#3E3E42] flex flex-col items-center py-2 gap-1 shrink-0">
+          <aside className="w-[50px] bg-[#111419] border-r border-white/[0.07] flex flex-col items-center py-2 gap-1 shrink-0">
             <button
               type="button"
               onClick={() => setDesktopSidebar('explorer')}
@@ -1222,11 +1268,11 @@ export default function App() {
               className={`w-[50px] h-[48px] flex items-center justify-center relative cursor-pointer ${
                 desktopSidebar === 'explorer'
                   ? 'text-white'
-                  : 'text-[#858585] hover:text-[#D4D4D4]'
+                  : 'text-[#8B92A5] hover:text-[#E6E8EE]'
               }`}
             >
               {desktopSidebar === 'explorer' && (
-                <span className="absolute left-0 top-1 bottom-1 w-[2px] bg-[#007ACC]" />
+                <span className="absolute left-0 top-1 bottom-1 w-[2px] bg-[#5B9CF6]" />
               )}
               <Files className="w-5 h-5" />
             </button>
@@ -1238,15 +1284,15 @@ export default function App() {
               className={`w-[50px] h-[48px] flex items-center justify-center relative cursor-pointer ${
                 desktopSidebar === 'git'
                   ? 'text-white'
-                  : 'text-[#858585] hover:text-[#D4D4D4]'
+                  : 'text-[#8B92A5] hover:text-[#E6E8EE]'
               }`}
             >
               {desktopSidebar === 'git' && (
-                <span className="absolute left-0 top-1 bottom-1 w-[2px] bg-[#007ACC]" />
+                <span className="absolute left-0 top-1 bottom-1 w-[2px] bg-[#5B9CF6]" />
               )}
               <GitBranch className="w-5 h-5" />
               {changeCount > 0 && (
-                <span className="absolute top-2 right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#007ACC] text-white text-[10px] font-semibold flex items-center justify-center tabular-nums">
+                <span className="absolute top-2 right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#5B9CF6] text-[#0B0E14] font-semibold text-[10px] font-semibold flex items-center justify-center tabular-nums">
                   {changeCount}
                 </span>
               )}
@@ -1258,8 +1304,8 @@ export default function App() {
               aria-label="Toggle Split Preview"
               className={`w-[50px] h-[48px] flex items-center justify-center relative cursor-pointer ${
                 desktopPreviewOpen
-                  ? 'text-[#007ACC]'
-                  : 'text-[#858585] hover:text-[#D4D4D4]'
+                  ? 'text-[#5B9CF6]'
+                  : 'text-[#8B92A5] hover:text-[#E6E8EE]'
               }`}
             >
               <PanelRight className="w-5 h-5" />
@@ -1267,7 +1313,7 @@ export default function App() {
           </aside>
 
           {/* Sidebar */}
-          <aside className="w-[270px] border-r border-[#3E3E42] shrink-0 overflow-hidden">
+          <aside className="w-[270px] border-r border-white/[0.07] shrink-0 overflow-hidden">
             {desktopSidebar === 'explorer' ? (
               <ExplorerPanel
                 repo={activeRepo}
@@ -1316,7 +1362,7 @@ export default function App() {
 
           {/* Split Live Preview Pane */}
           {desktopPreviewOpen && (
-            <section className="w-[38%] min-w-[320px] max-w-[600px] border-l border-[#3E3E42] h-full overflow-hidden">
+            <section className="w-[38%] min-w-[320px] max-w-[600px] border-l border-white/[0.07] h-full overflow-hidden">
               <PreviewPanel
                 files={files}
                 autoReload={settings.autoReloadPreview}
@@ -1382,11 +1428,12 @@ export default function App() {
           )}
         </main>
       </div>
+      )}
 
-      {/* Mobile Bottom 4-Tab Navigation (hidden when keyboard is open to maximize coding space) */}
-      {!(keyboardOpen && editorFocused && activeTab === 'editor') && (
+      {/* Mobile Bottom 4-Tab Navigation (hidden on Welcome screen or when keyboard is open) */}
+      {!showWelcome && !(keyboardOpen && editorFocused && activeTab === 'editor') && (
         <nav
-          className="lg:hidden grid grid-cols-4 bg-[#252526] border-t border-[#3E3E42] shrink-0 pb-safe"
+          className="lg:hidden grid grid-cols-4 bg-[#14171D]/95 backdrop-blur-md border-t border-white/[0.07] shrink-0 pb-safe"
           aria-label="Primary navigation"
         >
           {(
@@ -1404,16 +1451,16 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(id)}
                 className={`relative flex flex-col items-center justify-center min-h-[54px] gap-1 transition-colors cursor-pointer ${
-                  isActive ? 'text-[#007ACC]' : 'text-[#858585] hover:text-[#D4D4D4]'
+                  isActive ? 'text-[#5B9CF6]' : 'text-[#8B92A5] hover:text-[#E6E8EE]'
                 }`}
               >
                 {isActive && (
-                  <span className="absolute top-0 left-3 right-3 h-[2px] bg-[#007ACC]" />
+                  <span className="absolute top-0 left-3 right-3 h-[2px] bg-[#5B9CF6]" />
                 )}
                 <div className="relative">
                   <Icon className="w-5 h-5" />
                   {id === 'git' && changeCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#007ACC] text-white text-[10px] font-semibold flex items-center justify-center tabular-nums">
+                    <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#5B9CF6] text-[#0B0E14] font-semibold text-[10px] font-semibold flex items-center justify-center tabular-nums">
                       {changeCount}
                     </span>
                   )}
@@ -1440,6 +1487,7 @@ export default function App() {
         onCloneGitHubRepo={(r) => handleCloneGitHubRepo(r)}
         onRefreshGitHubRepos={handleRefreshGitHubRepos}
         onGoToGitAuth={() => {
+          setShowWelcome(false);
           setActiveTab('git');
           setDesktopSidebar('git');
         }}
@@ -1479,12 +1527,12 @@ export default function App() {
               key={t.id}
               className={`px-3.5 py-2.5 rounded shadow-xl border text-xs font-medium pointer-events-auto ${
                 t.type === 'success'
-                  ? 'bg-[#1F3A26] border-[#73C991]/50 text-[#D4F5DD]'
+                  ? 'bg-[#14171D] border-[#6FD094]/35 text-[#B8F0CB]'
                   : t.type === 'error'
-                  ? 'bg-[#442020] border-[#F44747]/50 text-[#FFD4D4]'
+                  ? 'bg-[#14171D] border-[#F07C7C]/35 text-[#F7BABA]'
                   : t.type === 'warning'
-                  ? 'bg-[#3D311B] border-[#E2C08D]/50 text-[#F8E7C8]'
-                  : 'bg-[#252526] border-[#3E3E42] text-[#D4D4D4]'
+                  ? 'bg-[#14171D] border-[#E6C07B]/35 text-[#F5DFB3]'
+                  : 'bg-[#14171D] border-white/[0.07] text-[#E6E8EE]'
               }`}
             >
               {t.message}

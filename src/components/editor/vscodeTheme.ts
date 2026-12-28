@@ -4,96 +4,99 @@ import { tags as t } from '@lezer/highlight';
 import type { Extension } from '@codemirror/state';
 
 /**
- * Authentic VS Code Dark+ theme for CodeMirror 6
+ * Refined Zed / Linear inspired dark graphite theme for CodeMirror 6
  */
 export const vscodeDarkTheme = EditorView.theme(
   {
     '&': {
-      color: '#D4D4D4',
-      backgroundColor: '#1E1E1E',
+      color: '#DCE0E8',
+      backgroundColor: '#0F1115',
       height: '100%',
     },
     '.cm-content': {
-      caretColor: '#AEAFAD',
-      padding: '8px 0',
+      caretColor: '#5B9CF6',
+      padding: '12px 0',
       fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
     },
     '.cm-cursor, .cm-dropCursor': {
-      borderLeftColor: '#AEAFAD',
+      borderLeftColor: '#5B9CF6',
       borderLeftWidth: '2px',
     },
     '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
       {
-        backgroundColor: '#264F78',
+        backgroundColor: 'rgba(91, 156, 246, 0.24)',
       },
     '.cm-selectionMatch': {
-      backgroundColor: '#3A3D41',
+      backgroundColor: 'rgba(255, 255, 255, 0.08)',
+      borderRadius: '2px',
     },
     '.cm-activeLine': {
-      backgroundColor: '#282828',
+      backgroundColor: 'rgba(255, 255, 255, 0.035)',
     },
     '.cm-gutters': {
-      backgroundColor: '#1E1E1E',
-      color: '#858585',
+      backgroundColor: '#0F1115',
+      color: '#525A6D',
       border: 'none',
-      paddingRight: '4px',
+      paddingRight: '8px',
     },
     '.cm-lineNumbers .cm-gutterElement': {
-      padding: '0 8px 0 12px',
-      minWidth: '34px',
+      padding: '0 8px 0 14px',
+      minWidth: '38px',
     },
     '.cm-activeLineGutter': {
-      backgroundColor: '#282828',
-      color: '#C6C6C6',
+      backgroundColor: 'transparent',
+      color: '#9BA3B8',
     },
     '.cm-foldPlaceholder': {
-      backgroundColor: '#37373D',
-      border: '1px solid #3E3E42',
-      color: '#CCCCCC',
+      backgroundColor: '#1C2029',
+      border: '1px solid rgba(255,255,255,0.08)',
+      color: '#B4BAC9',
+      borderRadius: '4px',
     },
     '.cm-matchingBracket, .cm-nonmatchingBracket': {
-      backgroundColor: '#0064001a',
-      outline: '1px solid #888888',
+      backgroundColor: 'rgba(91, 156, 246, 0.16)',
+      outline: '1px solid rgba(91, 156, 246, 0.45)',
+      borderRadius: '2px',
     },
     '.cm-searchMatch': {
-      backgroundColor: '#515C6A',
-      outline: '1px solid #74879F',
+      backgroundColor: 'rgba(91, 156, 246, 0.2)',
+      outline: '1px solid rgba(91, 156, 246, 0.45)',
     },
     '.cm-searchMatch.cm-searchMatch-selected': {
-      backgroundColor: '#613214',
-      outline: '1px solid #E2C08D',
+      backgroundColor: 'rgba(230, 192, 123, 0.28)',
+      outline: '1px solid #E6C07B',
     },
   },
   { dark: true }
 );
 
 export const vscodeDarkHighlightStyle = HighlightStyle.define([
-  { tag: t.keyword, color: '#569CD6' },
-  { tag: [t.controlKeyword, t.moduleKeyword, t.operatorKeyword], color: '#C586C0' },
-  { tag: [t.name, t.deleted, t.character, t.macroName], color: '#9CDCFE' },
-  { tag: [t.propertyName], color: '#9CDCFE' },
-  { tag: [t.variableName], color: '#9CDCFE' },
-  { tag: [t.function(t.variableName), t.function(t.propertyName), t.labelName], color: '#DCDCAA' },
-  { tag: [t.color, t.constant(t.name), t.standard(t.name)], color: '#4FC1FF' },
-  { tag: [t.definition(t.name)], color: '#DCDCAA' },
-  { tag: [t.typeName, t.className, t.namespace], color: '#4EC9B0' },
-  { tag: [t.number, t.changed, t.annotation, t.modifier, t.self], color: '#B5CEA8' },
-  { tag: [t.operator, t.punctuation, t.separator], color: '#D4D4D4' },
-  { tag: [t.string, t.special(t.string), t.inserted], color: '#CE9178' },
-  { tag: [t.regexp, t.escape], color: '#D16969' },
-  { tag: [t.meta, t.comment], color: '#6A9955', fontStyle: 'italic' },
-  { tag: t.strong, fontWeight: 'bold', color: '#569CD6' },
+  { tag: t.keyword, color: '#82AAFF' },
+  { tag: [t.controlKeyword, t.moduleKeyword, t.operatorKeyword], color: '#C792EA' },
+  { tag: [t.name, t.deleted, t.character, t.macroName], color: '#DCE0E8' },
+  { tag: [t.propertyName], color: '#89DDFF' },
+  { tag: [t.variableName], color: '#DCE0E8' },
+  { tag: [t.function(t.variableName), t.function(t.propertyName), t.labelName], color: '#7EB6FF' },
+  { tag: [t.color, t.constant(t.name), t.standard(t.name)], color: '#73DACA' },
+  { tag: [t.definition(t.name)], color: '#7EB6FF' },
+  { tag: [t.typeName, t.className, t.namespace], color: '#E6C07B' },
+  { tag: [t.number, t.changed, t.annotation, t.modifier, t.self], color: '#F0B27A' },
+  { tag: [t.operator, t.punctuation, t.separator], color: '#9BA3B8' },
+  { tag: [t.string, t.special(t.string), t.inserted], color: '#8FD694' },
+  { tag: [t.regexp, t.escape], color: '#F07C7C' },
+  { tag: [t.meta, t.comment], color: '#5F697E', fontStyle: 'italic' },
+  { tag: t.strong, fontWeight: '600', color: '#82AAFF' },
   { tag: t.emphasis, fontStyle: 'italic' },
-  { tag: t.heading, fontWeight: 'bold', color: '#569CD6' },
-  { tag: t.link, color: '#3794FF', textDecoration: 'underline' },
-  { tag: t.url, color: '#3794FF' },
-  { tag: t.bool, color: '#569CD6' },
-  { tag: t.null, color: '#569CD6' },
-  { tag: t.tagName, color: '#569CD6' },
-  { tag: t.attributeName, color: '#9CDCFE' },
-  { tag: t.attributeValue, color: '#CE9178' },
-  { tag: t.angleBracket, color: '#808080' },
-  { tag: t.invalid, color: '#F44747' },
+  { tag: t.heading, fontWeight: '600', color: '#82AAFF' },
+  { tag: t.link, color: '#5B9CF6', textDecoration: 'underline' },
+  { tag: t.url, color: '#5B9CF6' },
+  { tag: t.bool, color: '#F0B27A' },
+  { tag: t.null, color: '#F0B27A' },
+  { tag: t.tagName, color: '#7EB6FF' },
+  { tag: t.attributeName, color: '#C792EA' },
+  { tag: t.attributeValue, color: '#8FD694' },
+  { tag: t.angleBracket, color: '#6E778B' },
+  { tag: t.invalid, color: '#F07C7C' },
 ]);
 
 export const vscodeDarkPlus: Extension = [
