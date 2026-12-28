@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-vscode-bg: #1E1E1E;
+  --color-vscode-panel: #252526;
+  --color-vscode-elevated: #2D2D30;
+  --color-vscode-hover: #37373D;
+  --color-vscode-border: #3E3E42;
+  --color-vscode-accent: #007ACC;
+  --color-vscode-accent-hover: #1A8AD4;
+  --color-vscode-text: #D4D4D4;
+  --color-vscode-muted: #858585;
+  --color-vscode-modified: #E2C08D;
+  --color-vscode-added: #73C991;
+  --color-vscode-deleted: #F48771;
+  --color-vscode-error: #F44747;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: #1E1E1E;
+    color: #D4D4D4;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom sleek VS Code scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #424242 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #424242;
+    border-radius: 3px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #555555;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* CodeMirror 6 layout & mobile touch optimization */
+.cm-editor {
+  height: 100% !important;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-variant-ligatures: contextual;
+  background-color: #1E1E1E !important;
+}
+
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+
+.cm-scroller {
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+.cm-content {
+  padding-bottom: 120px !important;
+  caret-color: #AEAFAD;
+}
+
+/* Search panel matching VS Code Dark+ */
+.cm-panel.cm-search {
+  background-color: #252526 !important;
+  border-bottom: 1px solid #3E3E42 !important;
+  color: #D4D4D4 !important;
+  padding: 8px 10px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+}
+.cm-panel.cm-search input[type="text"],
+.cm-panel.cm-search .cm-textfield {
+  background-color: #3C3C3C !important;
+  border: 1px solid #3E3E42 !important;
+  color: #D4D4D4 !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  font-size: 13px !important;
+  outline: none !important;
+}
+.cm-panel.cm-search input[type="text"]:focus,
+.cm-panel.cm-search .cm-textfield:focus {
+  border-color: #007ACC !important;
+}
+.cm-panel.cm-search button,
+.cm-panel.cm-search .cm-button {
+  background-image: none !important;
+  background-color: #37373D !important;
+  border: 1px solid #3E3E42 !important;
+  color: #D4D4D4 !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  cursor: pointer;
+}
+.cm-panel.cm-search button:hover,
+.cm-panel.cm-search .cm-button:hover {
+  background-color: #45454A !important;
+}
+.cm-panel.cm-search button[name="close"] {
+  background: transparent !important;
+  border: none !important;
+  color: #858585 !important;
+  font-size: 18px !important;
+  top: 4px !important;
+  right: 6px !important;
+}
+.cm-panel.cm-search label {
+  color: #CCCCCC !important;
+  font-size: 12px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Autocomplete tooltip matching VS Code Dark+ */
+.cm-tooltip-autocomplete {
+  background-color: #252526 !important;
+  border: 1px solid #454545 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 4px !important;
+  color: #D4D4D4 !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 13px !important;
+  max-height: 220px !important;
+}
+.cm-tooltip-autocomplete ul li {
+  padding: 6px 10px !important;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+.cm-tooltip-autocomplete ul li[aria-selected] {
+  background-color: #094771 !important;
+  color: #FFFFFF !important;
+}
+.cm-completionDetail {
+  color: #858585 !important;
+  font-style: normal !important;
+  margin-left: 8px !important;
+  font-size: 11px !important;
+}
+.cm-tooltip-autocomplete ul li[aria-selected] .cm-completionDetail {
+  color: #B8D4EA !important;
+}

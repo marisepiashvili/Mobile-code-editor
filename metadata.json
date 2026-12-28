@@ -1,0 +1,6 @@
+{
+  "name": "PocketCode",
+  "description": "Mobile-first VS Code and GitHub IDE progressive web app with CodeMirror 6, Emmet, live preview, mini console, offline IndexedDB storage, and direct GitHub sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
